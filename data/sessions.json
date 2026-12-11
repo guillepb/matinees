@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-11T17:31:17+01:00",
+  "generated_at": "2026-12-11T18:29:51+01:00",
   "timezone": "Europe/Madrid",
   "sources": {
    "zumzeig": {
@@ -10,7 +10,7 @@
     "message": null,
     "count": 50,
     "stale": false,
-    "last_ok": "2026-12-11T17:31:17+01:00",
+    "last_ok": "2026-12-11T18:29:51+01:00",
     "last_date": "2026-12-30"
    },
    "verdi-barcelona": {
@@ -20,7 +20,7 @@
     "message": null,
     "count": 139,
     "stale": false,
-    "last_ok": "2026-12-11T17:31:17+01:00",
+    "last_ok": "2026-12-11T18:29:51+01:00",
     "last_date": "2026-12-27"
    },
    "verdi-park": {
@@ -30,7 +30,7 @@
     "message": null,
     "count": 124,
     "stale": false,
-    "last_ok": "2026-12-11T17:31:17+01:00",
+    "last_ok": "2026-12-11T18:29:51+01:00",
     "last_date": "2027-01-01"
    },
    "kinepolis-splau": {
@@ -38,9 +38,9 @@
     "source": "publicine",
     "status": "ok",
     "message": null,
-    "count": 556,
+    "count": 552,
     "stale": false,
-    "last_ok": "2026-12-11T17:31:17+01:00",
+    "last_ok": "2026-12-11T18:29:51+01:00",
     "last_date": "2026-12-17"
    },
    "cinemes-girona": {
@@ -50,7 +50,7 @@
     "message": null,
     "count": 74,
     "stale": false,
-    "last_ok": "2026-12-11T17:31:17+01:00",
+    "last_ok": "2026-12-11T18:29:51+01:00",
     "last_date": "2027-01-11"
    },
    "cinema-malda": {
@@ -60,7 +60,7 @@
     "message": null,
     "count": 5,
     "stale": false,
-    "last_ok": "2026-12-11T17:31:17+01:00",
+    "last_ok": "2026-12-11T18:29:51+01:00",
     "last_date": "2026-12-16"
    },
    "caixaforum": {
@@ -70,7 +70,7 @@
     "message": null,
     "count": 8,
     "stale": false,
-    "last_ok": "2026-12-11T17:31:17+01:00",
+    "last_ok": "2026-12-11T18:29:51+01:00",
     "last_date": "2027-01-09"
    }
   }
@@ -142,19 +142,6 @@
    "source": "filmagenda"
   },
   {
-   "cinema_id": "kinepolis-splau",
-   "cinema_name": "Kinépolis Splau",
-   "film_title": "Burundanga (CAT)",
-   "date": "2026-12-11",
-   "time": "18:10",
-   "version": "Català",
-   "version_raw": "CATALÀ",
-   "ticket_url": "https://kinepolis.es/program/buy/1/1010261714/files/0/0",
-   "film_url": "https://www.publicine.net/pelicula/15997/burundanga-cat",
-   "special": false,
-   "source": "publicine"
-  },
-  {
    "cinema_id": "verdi-barcelona",
    "cinema_name": "Verdi Barcelona",
    "film_title": "Wild Horse Nine",
@@ -179,45 +166,6 @@
    "film_url": "https://barcelona.cines-verdi.com/club-kid",
    "special": false,
    "source": "filmagenda"
-  },
-  {
-   "cinema_id": "kinepolis-splau",
-   "cinema_name": "Kinépolis Splau",
-   "film_title": "Desposados",
-   "date": "2026-12-11",
-   "time": "18:15",
-   "version": "Doblada",
-   "version_raw": "DIGITAL",
-   "ticket_url": "https://kinepolis.es/program/buy/1/1010261704/files/0/0",
-   "film_url": "https://www.publicine.net/pelicula/15996/desposados",
-   "special": false,
-   "source": "publicine"
-  },
-  {
-   "cinema_id": "kinepolis-splau",
-   "cinema_name": "Kinépolis Splau",
-   "film_title": "Fatherland",
-   "date": "2026-12-11",
-   "time": "18:15",
-   "version": "Doblada",
-   "version_raw": "DIGITAL",
-   "ticket_url": "https://kinepolis.es/program/buy/1/1010261727/files/0/0",
-   "film_url": "https://www.publicine.net/pelicula/15982/fatherland",
-   "special": false,
-   "source": "publicine"
-  },
-  {
-   "cinema_id": "kinepolis-splau",
-   "cinema_name": "Kinépolis Splau",
-   "film_title": "Los juegos del hambre. Amanecer en la cosecha",
-   "date": "2026-12-11",
-   "time": "18:15",
-   "version": "Doblada",
-   "version_raw": "DIGITAL",
-   "ticket_url": "https://kinepolis.es/program/buy/1/1010261692/files/0/0",
-   "film_url": "https://www.publicine.net/pelicula/16076/los-juegos-del-hambre-amanecer-en-la-cosecha",
-   "special": false,
-   "source": "publicine"
   },
   {
    "cinema_id": "cinemes-girona",
