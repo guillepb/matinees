@@ -7,6 +7,11 @@ on:
     branches: [main]
     paths: ["docs/**"]
   workflow_dispatch:
+    inputs:
+      simular_fallo:
+        description: "Prueba: el primer intento de publicar falla para comprobar el reintento"
+        type: boolean
+        default: false
   workflow_call:
 
 permissions:
@@ -24,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -33,5 +38,18 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: docs
+      # deploy-pages falla a veces sin encontrar el artifact recién subido ("No artifacts named
+      # github-pages were found"), sin relación con el tiempo transcurrido. El error pide reintentar.
       - id: deployment
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+        with:
+          artifact_name: ${{ inputs.simular_fallo && 'no-existe' || 'github-pages' }}
+      - name: Esperar antes de reintentar
+        if: steps.deployment.outcome == 'failure'
+        run: |
+          echo "::warning::Falló la publicación; se reintenta en 30 s"
+          sleep 30
+      - id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
