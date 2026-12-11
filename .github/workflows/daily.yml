@@ -29,6 +29,8 @@ jobs:
     steps:
       - name: ¿Toca ejecutar hoy a esta hora?
         id: when
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           offset=$(TZ=Europe/Madrid date +%z)   # +0200 en verano, +0100 en invierno
           skip=false
@@ -37,6 +39,15 @@ jobs:
             if [ "$offset" = "+0100" ] && [ "${{ github.event.schedule }}" != "17 1 * * *" ]; then skip=true; fi
           fi
           echo "Madrid UTC$offset, cron '${{ github.event.schedule }}' -> skip=$skip"
+          # cron-job.org lanza este workflow a las 02:17 (workflow_dispatch). La ejecución programada
+          # de GitHub, que llega con horas de retraso, queda de respaldo: se salta si hoy ya terminó
+          # bien una lanzada a mano o desde fuera. Si la consulta falla, se ejecuta igualmente.
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$skip" = "false" ]; then
+            since=$(python3 -c 'from datetime import datetime, time; from zoneinfo import ZoneInfo as Z; m = Z("Europe/Madrid"); print(datetime.combine(datetime.now(m).date(), time(), m).astimezone(Z("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ"))')
+            done_today=$(gh api "repos/${{ github.repository }}/actions/workflows/daily.yml/runs?event=workflow_dispatch&status=success&created=>=$since" -q .total_count || echo 0)
+            if [ "${done_today:-0}" -gt 0 ]; then skip=true; fi
+            echo "Ejecuciones manuales correctas desde $since: $done_today -> skip=$skip"
+          fi
           echo "skip=$skip" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@v5

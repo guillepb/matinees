@@ -74,11 +74,13 @@ Opcional: para darle un color propio en la web, añade su `id` a `DOT` en `docs/
 
 | Workflow | Cuándo | Qué hace |
 | --- | --- | --- |
-| `daily.yml` | Cada día a las 02:17 (Madrid) y a mano | `run.py` + `build.py`, commit de los JSON y publica la web. Falla (y GitHub avisa por email) si fallan todas las fuentes o si `build.py` revienta |
+| `daily.yml` | Cada día a las 02:17 (Madrid) desde cron-job.org; el cron de GitHub, de respaldo; y a mano | `run.py` + `build.py`, commit de los JSON y publica la web. Falla (y GitHub avisa por email) si fallan todas las fuentes o si `build.py` revienta |
 | `pages.yml` | Al cambiar `docs/` en `main`, a mano, y llamado por el anterior | Publica `docs/` en GitHub Pages |
 | `tests.yml` | En cada push y PR | `pytest` |
 
-El cron de GitHub va en UTC: `daily.yml` programa las 00:17 y las 01:17 UTC y solo ejecuta la que corresponde a las 02:17 en Madrid según el horario de verano o invierno. GitHub puede retrasar las ejecuciones programadas varias horas (se ha visto un retraso de unas 6 horas), por eso se lanza de madrugada. El domingo del cambio a horario de verano las 02:17 no existen y ese día no se ejecuta.
+El cron de GitHub llega con muchas horas de retraso (hasta 15 horas en diciembre de 2026), así que el arranque diario lo hace [cron-job.org](https://cron-job.org): a las 02:17 hora de Madrid hace un `POST` a `https://api.github.com/repos/<usuario>/matinees/actions/workflows/daily.yml/dispatches` con el cuerpo `{"ref":"main"}`. Usa un token *fine-grained* de GitHub limitado a este repositorio, con el permiso *Actions: Read and write*, que solo se guarda en cron-job.org. **El token caduca:** al renovarlo hay que actualizarlo allí.
+
+El cron de GitHub se mantiene de respaldo. Va en UTC: programa las 00:17 y las 01:17 UTC y solo sigue la que corresponde a las 02:17 en Madrid según el horario de verano o invierno. Además, se salta si ese día ya terminó bien una ejecución lanzada a mano o desde cron-job.org; si esta falló o no llegó, la de GitHub se ejecuta normalmente.
 
 ### Activar GitHub Pages
 
